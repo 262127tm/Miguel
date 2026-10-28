@@ -1,0 +1,12 @@
+meme_dict = {
+            "CRINGE": "Algo vergonhoso ou constrangedor",
+            "STALKEAR": "Investigar a vida de alguém online",
+            }
+
+word = input("Digite uma palavra moderna (escreva toda a palavra em letras maiúsculas): ")
+explicacao = input("agora explique o significado da palavra")
+if word in meme_dict.keys():
+    print("essa palavra ja esta no dicionario")
+else:
+    meme_dict[word] = explicacao
+print(meme_dict)
