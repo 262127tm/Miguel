@@ -1,12 +1,28 @@
-meme_dict = {
-            "CRINGE": "Algo vergonhoso ou constrangedor",
-            "STALKEAR": "Investigar a vida de alguém online",
-            }
+import discord
+from discord.ext import commands
+import random
 
-word = input("Digite uma palavra moderna (escreva toda a palavra em letras maiúsculas): ")
-explicacao = input("agora explique o significado da palavra")
-if word in meme_dict.keys():
-    print("essa palavra ja esta no dicionario")
-else:
-    meme_dict[word] = explicacao
-print(meme_dict)
+intents = discord.Intents.default()
+intents.message_content = True
+intents.members = True
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'Estamos logados como {bot.user} (ID: {bot.user.id})')
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'Olá! eu sou um bot {bot.user}!')
+
+@bot.command()
+async def heh(ctx, count_heh = 5):
+    await ctx.send("he" * count_heh)
+
+@bot.command()
+async def joined(ctx, member: discord.Member):
+    await ctx.send(f'{member.name} entrou {discord.utils.format_dt(member.joined_at)}')
+
+bot.run("MTU3MDE5NTQ4MDkyNTcwNDM1Mw.GjTLvb.Kd4oKRQXB-Iudtqb-292kOrkq19y7yO6lbT_q4")
