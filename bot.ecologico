@@ -1,0 +1,27 @@
+import discord
+from discord.ext import commands
+import random
+import os
+import requests
+
+intents = discord.Intents.default()
+intents.message_content = True
+intents.members = True
+intents.message_content = True
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'use $cores para saber mais sobre as cores e cada lixo e sua funcao e $info para saber mais')
+
+@bot.command()
+async def info(ctx):
+    await ctx.send(f'onde eu devo jogar o lixo fora? dependendo do lixo, são lugares diferentes para jogar fora, lixos como: Vidros devem ser guardados em uma sacola plástica resistente, com um aviso de CUIDADO ou VIDRO para alertar o lixeiro, para ele não se machucar! Devem ser jogados em lixeiras verdes! Se o lixo for plástico(lixeira vermelha) ou papéis (lixeira azul), jogue em lixeiras recicláveis, mas lembre de não deixar sujo de restos de comida e etc! Se o lixo for orgânico, jogue em uma lixeira marrom para ser descartada, e levada para locais onde produzem adubos. Se for papéis higiênicos usados, fraldas ou outras coisas usadas que não podem ser reaproveitadas, jogue em uma lixeira cinza ou preta, para serem descartadas em aterros sanitários, e receberem devidos tratamentos para não poluir o meio ambiente. Se for metal, deve ser jogado em lixeiras amarelas.')
+
+@bot.command() 
+async def cores(ctx): 
+    img_name = random.choice(os.listdir('images-lixos'))
+    with open(f'images-lixos/{img_name}', 'rb') as f:
+            picture = discord.File(f)
+    await ctx.send(file=picture)
+bot.run("MTU3MDE5NTQ4MDkyNTcwNDM1Mw.GjTLvb.Kd4oKRQXB-Iudtqb-292kOrkq19y7yO6lbT_q4")
