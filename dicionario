@@ -48,4 +48,4 @@ async def filmes(ctx):
     with open(f'images-filmes/{img_name}', 'rb') as f:
             picture = discord.File(f)
     await ctx.send(file=picture)
-bot.run("MTU3MDE5NTQ4MDkyNTcwNDM1Mw.GjTLvb.Kd4oKRQXB-Iudtqb-292kOrkq19y7yO6lbT_q4")
+bot.run("")
